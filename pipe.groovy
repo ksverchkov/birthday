@@ -16,13 +16,6 @@ systemctl --type=service --state=running  | grep apache2.service'''
                 ls -lahtr /var/www/html/assets/ '''
             }
         }
-        stage('Change name') {
-            steps {
-            //change name into tags
-           sh ''' sed -i 's/Ира/Кира/' /var/www/html/birthday/index.html
-                  sed -i 's/Ира/Кира/' /var/www/html/index.html
-              '''
-            }
-        }
+        // The former name-rewrite stage modified the live web root; intentionally omitted.
     }
 }
